@@ -10,7 +10,7 @@ public record UsuarioRequestDTO(
         String nome,
         @NotBlank @Email
         String email,
-        @NotBlank @Size(min=6)
+        @NotBlank(message = "O campo senha é obrigatorio") @Size(min=6, message = "O campo precisa ter no minimo 6 caracteres")
         String senha,
         String telefone
 ) {

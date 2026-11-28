@@ -4,6 +4,7 @@ import br.upe.eventohub.dtos.UsuarioRequestDTO;
 import br.upe.eventohub.dtos.UsuarioResponseDTO;
 import br.upe.eventohub.entity.Usuario;
 import br.upe.eventohub.entity.enums.Perfil;
+import br.upe.eventohub.exceptions.ConflitoException;
 import br.upe.eventohub.repository.UsuarioRepository;
 import br.upe.eventohub.service.UsuarioService;
 import lombok.RequiredArgsConstructor;
@@ -23,7 +24,8 @@ public class UsuarioServiceImpl implements UsuarioService {
     @Override
     public UsuarioResponseDTO cadastrarUsuario(UsuarioRequestDTO dto) {
         if(verificarEmail(dto.email())){
-            return null;
+            //return null;
+            throw new ConflitoException("E-mail já cadastrado");
         }
         //transformar em Usuario
         Usuario usuario = new Usuario(dto);

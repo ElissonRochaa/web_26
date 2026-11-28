@@ -1,6 +1,7 @@
 package br.upe.eventohub.service.implementation;
 
 import br.upe.eventohub.entity.Evento;
+import br.upe.eventohub.exceptions.RecursoNaoEncontradoException;
 import br.upe.eventohub.repository.EventoRepository;
 import br.upe.eventohub.service.EventoService;
 import lombok.RequiredArgsConstructor;
@@ -22,7 +23,9 @@ public class EventoServiceImpl implements EventoService {
 
     @Override
     public Evento buscarEventoPorId(Integer id) {
-        return eventoRepository.findById(id).get();
+        return eventoRepository.findById(id).orElseThrow(
+                () -> new RecursoNaoEncontradoException("Id não existente: " + id)
+        );
     }
 
     @Override
